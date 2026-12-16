@@ -5,7 +5,7 @@ The workflow is simple: **`main` always holds the last verified state**, and eve
 ## 1. Clone (once)
 
 ```bash
-git clone https://github.com/<owner>/SENG423-Group6-IoT-Office-Network.git
+git clone https://github.com/benemrekartal/SENG423-Group6-IoT-Office-Network.git
 cd SENG423-Group6-IoT-Office-Network
 ```
 

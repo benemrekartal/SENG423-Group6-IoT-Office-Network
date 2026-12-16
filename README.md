@@ -143,7 +143,7 @@ Details are in [`QA_Consistency_Report.md`](QA_Consistency_Report.md) and [`FINA
 ## 12. Installation and usage
 
 ```bash
-git clone https://github.com/<owner>/SENG423-Group6-IoT-Office-Network.git
+git clone https://github.com/benemrekartal/SENG423-Group6-IoT-Office-Network.git
 cd SENG423-Group6-IoT-Office-Network
 ```
 
