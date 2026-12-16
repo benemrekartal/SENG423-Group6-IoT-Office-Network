@@ -1,0 +1,25 @@
+
+
+Switch>
+Switch>enable
+Switch#enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-CORE
+SW-CORE(config)#no ip domain-lookup
+SW-CORE(config)#ip domain-name office.local
+SW-CORE(config)#enable secret G6enable
+SW-CORE(config)#service password-encryption
+SW-CORE(config)#username netadmin privilege 15 secret G6admin
+SW-CORE(config)#banner motd #Authorized access only - SENG423 Group 6 Smart Office#
+SW-CORE(config)#interface vlan 1
+SW-CORE(config-if)# ip address 192.168.1.2 255.255.255.0
+SW-CORE(config-if)# no shutdown
+
+SW-CORE(config-if)# exit
+SW-CORE(config)#ip default-gateway 192.168.1.1
+SW-CORE(config)#end
+SW-CORE#write memory
+Building configuration...
+[OK]
+SW-CORE#

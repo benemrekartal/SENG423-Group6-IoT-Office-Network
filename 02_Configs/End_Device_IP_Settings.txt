@@ -1,0 +1,27 @@
+SENG423 Group 6 - End-device IP settings (enter in PT GUI: Desktop > IP Configuration or Config tab)
+
+FINAL SEGMENTED DESIGN
+Device         | Mode   | IP address     | Mask           | Gateway       | DNS
+SRV-IOT        | Static | 192.168.60.10  | 255.255.255.0  | 192.168.60.1  | 192.168.60.11
+SRV-DNS        | Static | 192.168.60.11  | 255.255.255.0  | 192.168.60.1  | 192.168.60.11
+SRV-INTERNET   | Static | 198.51.100.10  | 255.255.255.0  | 198.51.100.1  | 192.168.60.11
+PC-IT-ADMIN    | Static | 192.168.30.10  | 255.255.255.0  | 192.168.30.1  | 192.168.60.11
+All other PCs, LT-GUEST-01 and all 6 IoT devices: DHCP
+
+BASELINE FLAT NETWORK
+SRV-IOT        | Static | 192.168.1.10   | 255.255.255.0  | 192.168.1.1   | 192.168.1.11
+SRV-DNS        | Static | 192.168.1.11   | 255.255.255.0  | 192.168.1.1   | 192.168.1.11
+SRV-INTERNET   | Static | 198.51.100.10  | 255.255.255.0  | 198.51.100.1  | 192.168.1.11
+PC-IT-ADMIN    | Static | 192.168.1.12   | 255.255.255.0  | 192.168.1.1   | 192.168.1.11
+All others: DHCP (pool 192.168.1.21-254)
+
+DNS records on SRV-DNS (Services > DNS, type A record):
+  intranet.office.local    -> final 192.168.60.11   | baseline 192.168.1.11
+  iot.office.local         -> final 192.168.60.10   | baseline 192.168.1.10
+  www.publicweb.test       -> final 198.51.100.10   | baseline 198.51.100.10
+
+Wireless (WPA2-PSK, AES):
+  AP-GUEST  SSID OFFICE-GUEST  passphrase Guest2026!
+  AP-IOT    SSID OFFICE-IOT    passphrase IoTsecure26
+IoT server account (SRV-IOT web sign-up): iotadmin / G6iot2026
+Device login (SSH/console): netadmin / G6admin; enable secret G6enable

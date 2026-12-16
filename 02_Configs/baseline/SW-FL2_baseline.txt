@@ -1,0 +1,24 @@
+! =====================================================================
+! SENG423 Group 6 - SW-FL2 - BASELINE FLAT NETWORK (comparison only)
+! All ports in default VLAN 1; no trunks; no restrictions
+! Generated from tools/spec.js (single source of truth). Paste into the
+! device CLI tab in Cisco Packet Tracer starting at the 'User Exec' prompt.
+! Lines beginning with '!' are comments and are ignored by IOS.
+! Credentials below are PROJECT TEST VALUES for the simulation only.
+! =====================================================================
+enable
+configure terminal
+hostname SW-FL2
+no ip domain-lookup
+ip domain-name office.local
+enable secret G6enable
+service password-encryption
+username netadmin privilege 15 secret G6admin
+banner motd #Authorized access only - SENG423 Group 6 Smart Office#
+interface vlan 1
+ ip address 192.168.1.4 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+write memory

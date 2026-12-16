@@ -1,0 +1,14 @@
+PC-ADM-01 C:\>ping -n 3 192.168.20.21
+
+Pinging 192.168.20.21 with 32 bytes of data:
+
+Request timed out.
+Reply from 192.168.20.21: bytes=32 time=19ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 192.168.20.21:
+    Packets: Sent = 3, Received = 2, Lost = 1 (34% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 19ms, Average = 9ms
+
+C:\>

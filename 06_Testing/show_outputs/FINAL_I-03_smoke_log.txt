@@ -1,0 +1,7 @@
+I-03 (S3) observations, Realtime. Smoke of container 'Corporate Office 2' raised via environment manual adjustment (scripted equivalent of Physical > Environment).
+Attempt 1: Smoke adjustment 40 -> detector level 40 then decaying; Alarm state=0, siren state=0 (below the detector's alarm threshold; not a failure of the rule).
+Attempt 2: Smoke adjustment 100:
+ t+2s  smoke=52.1  IOT-SMOKE-01 level=52.1 state(alarm)=1 | IOT-SIREN-01 state=1 (On)  [dashboard: Alarm green, Siren On green]
+ t+4s  smoke=32.0  IOT-SMOKE-01 level=37.7 state=0      | IOT-SIREN-01 state=0 (Off) [dashboard: Alarm red, Siren red]
+ t+6s  smoke=23.1  state=0 | siren 0
+ t+8s  smoke=14.2  state=0 | siren 0

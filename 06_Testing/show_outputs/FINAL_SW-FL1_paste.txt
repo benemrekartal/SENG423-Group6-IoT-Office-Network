@@ -1,0 +1,52 @@
+nistratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/24, changed state to administratively down
+SW-FL1(config-if-range)# exit
+SW-FL1(config)#interface range GigabitEthernet0/2
+SW-FL1(config-if-range)# description UNUSED
+SW-FL1(config-if-range)# switchport mode access
+SW-FL1(config-if-range)# switchport access vlan 999
+SW-FL1(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+SW-FL1(config-if-range)# exit
+SW-FL1(config)#interface vlan 99
+SW-FL1(config-if)# description MGMT
+SW-FL1(config-if)# ip address 192.168.99.12 255.255.255.0
+SW-FL1(config-if)# no shutdown
+SW-FL1(config-if)# exit
+SW-FL1(config)#interface vlan 1
+SW-FL1(config-if)# shutdown
+SW-FL1(config-if)# exit
+SW-FL1(config)#ip default-gateway 192.168.99.1
+SW-FL1(config)#access-list 10 remark VTY-IT-ONLY
+SW-FL1(config)#access-list 10 permit host 192.168.30.10
+SW-FL1(config)#crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: SW-FL1.office.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]
+*Mar 1 0:0:25.713: %SSH-5-ENABLED: SSH 1.99 has been enabled
+SW-FL1(config)#ip ssh version 2
+SW-FL1(config)#line console 0
+SW-FL1(config-line)# login local
+SW-FL1(config-line)# logging synchronous
+SW-FL1(config-line)# exit
+SW-FL1(config)#line vty 0 15
+SW-FL1(config-line)# access-class 10 in
+SW-FL1(config-line)# transport input ssh
+SW-FL1(config-line)# login local
+SW-FL1(config-line)# exit
+SW-FL1(config)#end
+SW-FL1#write memory
+Building configuration...
+[OK]
+SW-FL1#

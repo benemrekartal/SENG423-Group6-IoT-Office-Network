@@ -1,0 +1,36 @@
+
+Router>
+Router>enable
+Router#enable
+Router#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R-EDGE
+R-EDGE(config)#no ip domain-lookup
+R-EDGE(config)#ip domain-name office.local
+R-EDGE(config)#enable secret G6enable
+R-EDGE(config)#service password-encryption
+R-EDGE(config)#username netadmin privilege 15 secret G6admin
+R-EDGE(config)#banner motd #Authorized access only - SENG423 Group 6 Smart Office#
+R-EDGE(config)#ip dhcp excluded-address 192.168.1.1 192.168.1.20
+R-EDGE(config)#ip dhcp pool POOL_FLAT
+R-EDGE(dhcp-config)# network 192.168.1.0 255.255.255.0
+R-EDGE(dhcp-config)# default-router 192.168.1.1
+R-EDGE(dhcp-config)# dns-server 192.168.1.11
+R-EDGE(dhcp-config)# exit
+R-EDGE(config)#interface GigabitEthernet0/0
+R-EDGE(config-if)# description FLAT-LAN-TO-SW-CORE
+R-EDGE(config-if)# ip address 192.168.1.1 255.255.255.0
+R-EDGE(config-if)# no shutdown
+
+R-EDGE(config-if)# exit
+R-EDGE(config)#interface GigabitEthernet0/1
+R-EDGE(config-if)# description LINK-TO-SRV-INTERNET
+R-EDGE(config-if)# ip address 198.51.100.1 255.255.255.0
+R-EDGE(config-if)# no shutdown
+
+R-EDGE(config-if)# exit
+R-EDGE(config)#end
+R-EDGE#write memory
+Building configuration...
+[OK]
+R-EDGE#

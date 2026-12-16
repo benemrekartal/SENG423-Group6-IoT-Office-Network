@@ -1,0 +1,28 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-EDGE(config)#ip access-list extended ACL_GUEST_IN
+R-EDGE(config-ext-nacl)# permit udp any any eq 67
+R-EDGE(config-ext-nacl)# permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+R-EDGE(config-ext-nacl)# permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq 53
+R-EDGE(config-ext-nacl)# deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+R-EDGE(config-ext-nacl)# permit ip 192.168.50.0 0.0.0.255 any
+R-EDGE(config-ext-nacl)# exit
+R-EDGE(config)#interface GigabitEthernet0/0.50
+R-EDGE(config-subif)# ip access-group ACL_GUEST_IN in
+R-EDGE(config-subif)# end
+R-EDGE#end
+Translating "end"
+% Unknown command or computer name, or unable to find computer address
+
+R-EDGE#
+R-EDGE#
+show access-lists ACL_GUEST_IN
+Extended IP access list ACL_GUEST_IN
+    permit udp any any eq bootps
+    permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+    permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq domain
+    deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+    permit ip 192.168.50.0 0.0.0.255 any
+
+R-EDGE#
+R-EDGE#

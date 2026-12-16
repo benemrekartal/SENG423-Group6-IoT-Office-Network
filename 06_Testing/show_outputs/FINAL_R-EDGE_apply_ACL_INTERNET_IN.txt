@@ -1,0 +1,24 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-EDGE(config)#ip access-list extended ACL_INTERNET_IN
+R-EDGE(config-ext-nacl)# permit tcp any 192.168.0.0 0.0.255.255 established
+R-EDGE(config-ext-nacl)# permit icmp any 192.168.0.0 0.0.255.255 echo-reply
+R-EDGE(config-ext-nacl)# permit icmp any 192.168.0.0 0.0.255.255 unreachable
+R-EDGE(config-ext-nacl)# permit icmp any host 198.51.100.1 echo-reply
+R-EDGE(config-ext-nacl)# deny ip any any
+R-EDGE(config-ext-nacl)# exit
+R-EDGE(config)#interface GigabitEthernet0/1
+R-EDGE(config-if)# ip access-group ACL_INTERNET_IN in
+R-EDGE(config-if)# end
+R-EDGE#
+R-EDGE#
+show access-lists ACL_INTERNET_IN
+Extended IP access list ACL_INTERNET_IN
+    permit tcp any 192.168.0.0 0.0.255.255 established
+    permit icmp any 192.168.0.0 0.0.255.255 echo-reply
+    permit icmp any 192.168.0.0 0.0.255.255 unreachable
+    permit icmp any host 198.51.100.1 echo-reply
+    deny ip any any
+
+R-EDGE#
+R-EDGE#

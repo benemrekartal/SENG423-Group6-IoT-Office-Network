@@ -1,0 +1,15 @@
+PC-ADM-01 C:\>ping -n 4 192.168.1.25
+
+Pinging 192.168.1.25 with 32 bytes of data:
+
+Reply from 192.168.1.25: bytes=32 time=67ms TTL=128
+Reply from 192.168.1.25: bytes=32 time=27ms TTL=128
+Reply from 192.168.1.25: bytes=32 time=36ms TTL=128
+Reply from 192.168.1.25: bytes=32 time=28ms TTL=128
+
+Ping statistics for 192.168.1.25:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 27ms, Maximum = 67ms, Average = 39ms
+
+C:\>

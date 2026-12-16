@@ -1,0 +1,23 @@
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+~$*
+
+# Node dependencies for the generators (reinstall with: cd tools && npm ci)
+tools/node_modules/
+
+# Temporary build output from tools/build_docs.js
+*.docx.html
+08_Report/*.html
+
+# Large or duplicate exports (rebuilt locally with tools/make_final_delivery.sh)
+*.zip
+FINAL_DELIVERY/
+09_Presentation/_backup_*/
+01_PacketTracer/_superseded/
+
+# Secrets (never commit)
+.env
+*.pem
+*.key

@@ -1,0 +1,10 @@
+VLAN ID,Name,Subnet,Mask / Prefix,Default gateway (R-EDGE),Router subinterface,Members,Addressing,DHCP pool range,Allowed communication,Restricted communication
+10,ADMIN,192.168.10.0,255.255.255.0 (/24),192.168.10.1,G0/0.10,"PC-ADM-01, PC-ADM-02",DHCP (R-EDGE pool),192.168.10.21 - 192.168.10.254 (excl. .1-.20),"FINANCE-HR, ENG-IT, SRV-DNS (DNS/intranet), Internet","IoT VLAN, SRV-IOT, MGMT, GUEST"
+20,FINANCE-HR,192.168.20.0,255.255.255.0 (/24),192.168.20.1,G0/0.20,PC-FIN-01,DHCP (R-EDGE pool),192.168.20.21 - 192.168.20.254 (excl. .1-.20),"ADMIN, ENG-IT, SRV-DNS, Internet","IoT VLAN, SRV-IOT, MGMT, GUEST"
+30,ENG-IT,192.168.30.0,255.255.255.0 (/24),192.168.30.1,G0/0.30,"PC-ENG-01 (DHCP), PC-IT-ADMIN (static .10)",DHCP (R-EDGE pool),192.168.30.21 - 192.168.30.254 (excl. .1-.20),"ADMIN, FINANCE-HR, SRV-DNS, Internet; PC-IT-ADMIN only: MGMT, SRV-IOT, IoT ping","Non-admin hosts: MGMT, SRV-IOT, IoT; all: GUEST"
+40,IOT,192.168.40.0,255.255.255.0 (/24),192.168.40.1,G0/0.40,6 IoT devices (wired + wireless),DHCP (R-EDGE pool),192.168.40.21 - 192.168.40.254 (excl. .1-.20),"DHCP, SRV-IOT only; ICMP echo-replies to PC-IT-ADMIN","ADMIN, FINANCE-HR, ENG-IT, GUEST, MGMT, SRV-DNS, Internet"
+50,GUEST,192.168.50.0,255.255.255.0 (/24),192.168.50.1,G0/0.50,LT-GUEST-01 (wireless),DHCP (R-EDGE pool),192.168.50.21 - 192.168.50.254 (excl. .1-.20),"DHCP, gateway ping, DNS on SRV-DNS, Internet",All internal 192.168.0.0/16
+60,SERVERS,192.168.60.0,255.255.255.0 (/24),192.168.60.1,G0/0.60,"SRV-IOT .10, SRV-DNS .11",Static,-,Replies; SRV-IOT to IoT devices,SRV-IOT reachable only by IoT VLAN + PC-IT-ADMIN
+99,MGMT,192.168.99.0,255.255.255.0 (/24),192.168.99.1,G0/0.99,"SW-CORE .11, SW-FL1 .12, SW-FL2 .13 (SVIs)",Static,-,Replies to PC-IT-ADMIN,Everyone except PC-IT-ADMIN
+999,NATIVE-PARK,-,-,-,-,Trunk native VLAN; all unused ports (shutdown),-,-,-,Carries no user traffic
+-,INTERNET (simulated),198.51.100.0,255.255.255.0 (/24),198.51.100.1,G0/1,SRV-INTERNET .10,Static,-,Return traffic to office,No inbound sessions (ACL_INTERNET_IN)

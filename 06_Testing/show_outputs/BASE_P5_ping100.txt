@@ -1,0 +1,111 @@
+LT-GUEST-01 C:\>ping -n 100 198.51.100.10
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time=13ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=14ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=11ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=21ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=6ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=11ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=16ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=16ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=12ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=11ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=8ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=12ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=11ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=16ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=8ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=9ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=9ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=12ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=11ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=7ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=7ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=8ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=17ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=190ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=229ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=37ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=209ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=80ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=100ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=224ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=318ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=60ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=391ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=245ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=216ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=507ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=266ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=184ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=17ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=305ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=409ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=112ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=306ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=222ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=18ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=166ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=288ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=106ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=330ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=415ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=316ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=134ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=487ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=380ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=71ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=8ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=136ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=73ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=348ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=453ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=111ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=63ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=286ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=143ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=199ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=69ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=198ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=15ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=246ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=513ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=182ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=367ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=274ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=94ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=305ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=232ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=407ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=434ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=317ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=269ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=375ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=587ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=9ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=170ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=196ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=305ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=116ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=545ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=230ms TTL=127
+Reply from 198.51.100.10: bytes=32 time=151ms TTL=127
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 100, Received = 100, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 6ms, Maximum = 587ms, Average = 161ms
+
+C:\>

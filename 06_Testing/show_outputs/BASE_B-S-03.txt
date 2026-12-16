@@ -1,0 +1,15 @@
+LT-GUEST-01 C:\>ping -n 4 192.168.1.2
+
+Pinging 192.168.1.2 with 32 bytes of data:
+
+Request timed out.
+Reply from 192.168.1.2: bytes=32 time=19ms TTL=255
+Reply from 192.168.1.2: bytes=32 time=16ms TTL=255
+Reply from 192.168.1.2: bytes=32 time=19ms TTL=255
+
+Ping statistics for 192.168.1.2:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 16ms, Maximum = 19ms, Average = 18ms
+
+C:\>

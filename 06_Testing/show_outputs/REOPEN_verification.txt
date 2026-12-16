@@ -1,0 +1,15 @@
+Reopen verification, 2026-12-09, Cisco Packet Tracer 9.0.1 (File > Open via GUI)
+Both files show PT's prompt "This file requires script access to Cisco Packet Tracer's IPC functionalities" because the build's script module is embedded; the user clicked Yes.
+20:45 G6_baseline_flat.pkt: opened; API reports 21 devices (R-EDGE ... IOT-LIGHT-01). Screenshot 07_Screenshots/REOPEN_G6_baseline_flat.png. Not re-saved.
+20:50 G6_final_segmented.pkt: opened; 21 devices; scenario SCN-REACH loaded with its 7 PDUs.
+  Replay after ~50 s convergence: first fire 5/7 Successful; PC-ADM-01->PC-FIN-01 Failed (first inter-VLAN packet after load, ARP), PC-FIN-01->PC-ENG-01 not fired.
+  Re-fire: ADM-01->FIN-01 Successful; FIN-01->ENG-01 Failed on its first fire, Successful on the next.
+  Final state: 7/7 Successful (07_Screenshots/REOPEN_SCN-REACH_first_fire.png, REOPEN_SCN-REACH_refire.png). Not re-saved.
+
+=== 2026-12-10 05:12-05:15 — re-open after removing the embedded script module ===
+G6_final_segmented.pkt (saved 2026-12-09 21:03, 132036 bytes): opened with NO script-access prompt.
+  SCN-REACH fired after ~45 s: 5/7 Successful on first fire, rows 3-4 Failed (ARP warm-up), re-fired -> 7/7 Successful.
+  Screenshot: 07_Screenshots/REOPEN2_final_no_script_SCN-REACH.png. File not re-saved.
+G6_baseline_flat.pkt (saved 2026-12-10 05:10, 120255 bytes): opened with NO script-access prompt.
+  Scenario 0 first PDU IOT-TEMP-01 -> PC-FIN-01: Successful (flat network, as in the baseline tests).
+  Screenshot: 07_Screenshots/REOPEN2_baseline_no_script.png. File not re-saved.

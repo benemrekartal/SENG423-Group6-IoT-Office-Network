@@ -1,0 +1,24 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-EDGE(config)#ip access-list extended ACL_SERVERS_OUT
+R-EDGE(config-ext-nacl)# permit tcp host 192.168.30.10 host 192.168.60.10 eq 80
+R-EDGE(config-ext-nacl)# permit icmp host 192.168.30.10 host 192.168.60.10
+R-EDGE(config-ext-nacl)# permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+R-EDGE(config-ext-nacl)# deny ip any host 192.168.60.10
+R-EDGE(config-ext-nacl)# permit ip any any
+R-EDGE(config-ext-nacl)# exit
+R-EDGE(config)#interface GigabitEthernet0/0.60
+R-EDGE(config-subif)# ip access-group ACL_SERVERS_OUT out
+R-EDGE(config-subif)# end
+R-EDGE#
+R-EDGE#
+show access-lists ACL_SERVERS_OUT
+Extended IP access list ACL_SERVERS_OUT
+    permit tcp host 192.168.30.10 host 192.168.60.10 eq www
+    permit icmp host 192.168.30.10 host 192.168.60.10
+    permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+    deny ip any host 192.168.60.10
+    permit ip any any
+
+R-EDGE#
+R-EDGE#

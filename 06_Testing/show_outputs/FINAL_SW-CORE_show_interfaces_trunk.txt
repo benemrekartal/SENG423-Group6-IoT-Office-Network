@@ -1,0 +1,23 @@
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/23      on           802.1q         trunking      999
+Fa0/24      on           802.1q         trunking      999
+Gig0/1      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Fa0/23      10,20,30,40,50,60,99
+Fa0/24      10,20,30,40,50,60,99
+Gig0/1      10,20,30,40,50,60,99
+
+Port        Vlans allowed and active in management domain
+Fa0/23      10,20,30,40,50,60,99
+Fa0/24      10,20,30,40,50,60,99
+Gig0/1      10,20,30,40,50,60,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/23      none
+Fa0/24      none
+Gig0/1      none
+
+SW-CORE#
+SW-CORE#

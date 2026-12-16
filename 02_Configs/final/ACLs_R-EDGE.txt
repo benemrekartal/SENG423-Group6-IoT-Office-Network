@@ -1,0 +1,105 @@
+! =====================================================================
+! SENG423 Group 6 - ACLs for R-EDGE (extract)
+! Use for incremental application in phase P8 or for review
+! Generated from tools/spec.js (single source of truth). Paste into the
+! device CLI tab in Cisco Packet Tracer starting at the 'User Exec' prompt.
+! Lines beginning with '!' are comments and are ignored by IOS.
+! Credentials below are PROJECT TEST VALUES for the simulation only.
+! =====================================================================
+!
+! [1] ACL_GUEST_IN  ->  GigabitEthernet0/0.50 IN
+! Purpose: Guests reach the Internet only (plus DHCP, gateway ping and DNS)
+!   line 10: DHCP requests must survive
+!   line 20: Gateway ping (troubleshooting)
+!   line 30: DNS lookups only
+!   line 40: No internal access
+!   line 50: Internet access
+configure terminal
+ip access-list extended ACL_GUEST_IN
+ permit udp any any eq 67
+ permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+ permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq 53
+ deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip 192.168.50.0 0.0.0.255 any
+ exit
+interface GigabitEthernet0/0.50
+ ip access-group ACL_GUEST_IN in
+ end
+! Verify: show access-lists ACL_GUEST_IN   |   show ip interface GigabitEthernet0/0.50
+!
+! [2] ACL_IOT_IN  ->  GigabitEthernet0/0.40 IN
+! Purpose: IoT devices may only talk to the IoT server (least privilege; contains a compromised device)
+!   line 10: DHCP
+!   line 20: IoT registration/telemetry/control (tighten to observed ports after PT verification)
+!   line 30: Replies to IT admin monitoring pings
+!   line 40: Everything else (explicit, shows hit counter)
+configure terminal
+ip access-list extended ACL_IOT_IN
+ permit udp any any eq 67
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+ deny ip any any
+ exit
+interface GigabitEthernet0/0.40
+ ip access-group ACL_IOT_IN in
+ end
+! Verify: show access-lists ACL_IOT_IN   |   show ip interface GigabitEthernet0/0.40
+!
+! [3] ACL_SERVERS_OUT  ->  GigabitEthernet0/0.60 OUT
+! Purpose: Only IoT devices and the IT admin may reach SRV-IOT; DNS/intranet stay open
+!   line 10: IT admin -> IoT dashboard
+!   line 20: IT admin ping to IoT server
+!   line 30: IoT devices -> IoT server
+!   line 40: Nobody else reaches SRV-IOT
+!   line 50: DNS + intranet on SRV-DNS
+configure terminal
+ip access-list extended ACL_SERVERS_OUT
+ permit tcp host 192.168.30.10 host 192.168.60.10 eq 80
+ permit icmp host 192.168.30.10 host 192.168.60.10
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ deny ip any host 192.168.60.10
+ permit ip any any
+ exit
+interface GigabitEthernet0/0.60
+ ip access-group ACL_SERVERS_OUT out
+ end
+! Verify: show access-lists ACL_SERVERS_OUT   |   show ip interface GigabitEthernet0/0.60
+!
+! [4] ACL_MGMT_OUT  ->  GigabitEthernet0/0.99 OUT
+! Purpose: Only the IT admin workstation reaches switch management addresses
+!   line 10: IT admin management
+!   line 20: Everyone else
+configure terminal
+ip access-list extended ACL_MGMT_OUT
+ permit ip host 192.168.30.10 192.168.99.0 0.0.0.255
+ deny ip any any
+ exit
+interface GigabitEthernet0/0.99
+ ip access-group ACL_MGMT_OUT out
+ end
+! Verify: show access-lists ACL_MGMT_OUT   |   show ip interface GigabitEthernet0/0.99
+!
+! [5] ACL_INTERNET_IN  ->  GigabitEthernet0/1 IN
+! Purpose: Internet may only send return traffic to the office (no inbound sessions)
+!   line 10: Return TCP traffic (web replies)
+!   line 20: Ping replies
+!   line 30: Error messages
+!   line 40: Replies to pings from R-EDGE itself
+!   line 50: No unsolicited inbound traffic
+configure terminal
+ip access-list extended ACL_INTERNET_IN
+ permit tcp any 192.168.0.0 0.0.255.255 established
+ permit icmp any 192.168.0.0 0.0.255.255 echo-reply
+ permit icmp any 192.168.0.0 0.0.255.255 unreachable
+ permit icmp any host 198.51.100.1 echo-reply
+ deny ip any any
+ exit
+interface GigabitEthernet0/1
+ ip access-group ACL_INTERNET_IN in
+ end
+! Verify: show access-lists ACL_INTERNET_IN   |   show ip interface GigabitEthernet0/1
+!
+! [5] Standard ACL 10 (VTY-IT-ONLY) -> line vty 0 15 (R-EDGE, SW-CORE, SW-FL1, SW-FL2)
+! (already contained in every device file)
+!
+! ROLLBACK (if something breaks): interface <subif> / no ip access-group <ACL> <dir>

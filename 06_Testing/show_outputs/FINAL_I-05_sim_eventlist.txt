@@ -1,0 +1,17 @@
+I-05 Simulation (filter IoT, IoT TCP), trigger Alt+mouse on IOT-MOTION-01 at t=0. Event list observed (GUI Event List, Constant Delay):
+0.000 -- @IOT-MOTION-01
+0.001 IOT-MOTION-01 -> AP-IOT
+0.002 AP-IOT -> SW-FL2
+0.003 SW-FL2 -> SW-CORE
+0.004 SW-CORE -> R-EDGE
+0.005 R-EDGE -> SW-CORE
+0.006 SW-CORE -> SRV-IOT
+0.007 SRV-IOT -> SW-CORE
+0.008 SW-CORE -> R-EDGE
+0.009 R-EDGE -> SW-CORE
+0.010 SW-CORE -> SW-FL2
+0.011 SW-FL2 -> AP-IOT
+0.012 AP-IOT -> IOT-LIGHT-01 (and ack to IOT-MOTION-01)
+0.017 IOT-LIGHT-01 -> AP-IOT (reply)
+Path crosses R-EDGE inbound on VLAN40 (ACL_IOT_IN) and reaches SRV-IOT; server rule S1_LIGHT_ON then sends Status=On to IOT-LIGHT-01.
+PDU detail at SRV-IOT: Source IOT-MOTION-01, L3 192.168.40.25 -> 192.168.60.10, L4 TCP src 1026 dst 31000 (PT IoT registration/control protocol = TCP 31000).

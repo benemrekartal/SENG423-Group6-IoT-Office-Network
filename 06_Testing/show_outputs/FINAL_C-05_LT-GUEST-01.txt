@@ -1,0 +1,37 @@
+LT-GUEST-01 C:\>ipconfig /all
+
+Bluetooth Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.5826.123A
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4C-64-4E-10-00-0A-F3-C1-5D-11
+   DNS Servers.....................: ::
+                                     192.168.60.11
+
+Wireless0 Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F3C1.5D11
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FEC1:5D11
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.50.21
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     192.168.50.1
+   DHCP Servers....................: 192.168.50.1
+   DHCPv6 IAID.....................: 1840658233
+   DHCPv6 Client DUID..............: 00-01-00-01-4C-64-4E-10-00-0A-F3-C1-5D-11
+   DNS Servers.....................: ::
+                                     192.168.60.11
+
+
+C:\>
+C:\>

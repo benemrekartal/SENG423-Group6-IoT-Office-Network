@@ -1,0 +1,25 @@
+enable
+R-SPIKE#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-SPIKE(config)#no ip domain-lookup
+R-SPIKE(config)#ip access-list extended ACL_TEST
+R-SPIKE(config-ext-nacl)#permit tcp any any established
+R-SPIKE(config-ext-nacl)#permit icmp any any echo
+R-SPIKE(config-ext-nacl)#permit icmp any any echo-reply
+R-SPIKE(config-ext-nacl)#permit icmp any any unreachable
+R-SPIKE(config-ext-nacl)#permit udp any host 192.168.60.11 eq 53
+R-SPIKE(config-ext-nacl)#deny ip any any
+R-SPIKE(config-ext-nacl)#exit
+R-SPIKE(config)#interface g0/0.40
+R-SPIKE(config-subif)#ip access-group ACL_TEST in
+R-SPIKE(config-subif)#end
+R-SPIKE#show access-lists
+Extended IP access list ACL_TEST
+    10 permit tcp any any established
+    20 permit icmp any any echo
+    30 permit icmp any any echo-reply
+    40 permit icmp any any unreachable
+    50 permit udp any host 192.168.60.11 eq domain
+    60 deny ip any any
+
+R-SPIKE#

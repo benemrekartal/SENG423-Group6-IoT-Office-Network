@@ -1,0 +1,12 @@
+PC-FIN-01 C:\>ping -n 3 192.168.60.10
+
+Pinging 192.168.60.10 with 32 bytes of data:
+
+Reply from 192.168.20.1: Destination host unreachable.
+Reply from 192.168.20.1: Destination host unreachable.
+Reply from 192.168.20.1: Destination host unreachable.
+
+Ping statistics for 192.168.60.10:
+    Packets: Sent = 3, Received = 0, Lost = 3 (100% loss),
+
+C:\>

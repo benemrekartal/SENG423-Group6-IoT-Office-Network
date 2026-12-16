@@ -1,0 +1,21 @@
+Link,Device A,Port A,Device B,Port B,Cable / medium,Mode
+L1,R-EDGE,GigabitEthernet0/0,SW-CORE,GigabitEthernet0/1,Copper Straight-Through,802.1Q trunk
+L2,R-EDGE,GigabitEthernet0/1,SRV-INTERNET,FastEthernet0,Copper Cross-Over,Routed 198.51.100.0/24
+L3,SW-CORE,FastEthernet0/23,SW-FL1,GigabitEthernet0/1,Copper Cross-Over,802.1Q trunk
+L4,SW-CORE,FastEthernet0/24,SW-FL2,GigabitEthernet0/1,Copper Cross-Over,802.1Q trunk
+L5,SW-CORE,FastEthernet0/1,SRV-IOT,FastEthernet0,Copper Straight-Through,Access VLAN 60
+L6,SW-CORE,FastEthernet0/2,SRV-DNS,FastEthernet0,Copper Straight-Through,Access VLAN 60
+L7,SW-FL1,FastEthernet0/1,PC-ADM-01,FastEthernet0,Copper Straight-Through,Access VLAN 10
+L8,SW-FL1,FastEthernet0/2,PC-ADM-02,FastEthernet0,Copper Straight-Through,Access VLAN 10
+L9,SW-FL1,FastEthernet0/5,PC-FIN-01,FastEthernet0,Copper Straight-Through,Access VLAN 20
+L10,SW-FL1,FastEthernet0/10,AP-GUEST,Port 0,Copper Straight-Through,Access VLAN 50
+L11,SW-FL2,FastEthernet0/1,PC-ENG-01,FastEthernet0,Copper Straight-Through,Access VLAN 30
+L12,SW-FL2,FastEthernet0/2,PC-IT-ADMIN,FastEthernet0,Copper Straight-Through,Access VLAN 30
+L13,SW-FL2,FastEthernet0/5,AP-IOT,Port 0,Copper Straight-Through,Access VLAN 40
+L14,SW-FL2,FastEthernet0/10,IOT-TEMP-01,FastEthernet0,Copper Straight-Through,Access VLAN 40
+L15,SW-FL2,FastEthernet0/11,IOT-AC-01,FastEthernet0,Copper Straight-Through,Access VLAN 40
+L16,SW-FL2,FastEthernet0/12,IOT-SMOKE-01,FastEthernet0,Copper Straight-Through,Access VLAN 40
+L17,SW-FL2,FastEthernet0/13,IOT-SIREN-01,FastEthernet0,Copper Straight-Through,Access VLAN 40
+W1,AP-GUEST,Port 1 (radio),LT-GUEST-01,Wireless0 (WPC300N),Wireless,"SSID OFFICE-GUEST, WPA2-PSK/AES"
+W2,AP-IOT,Port 1 (radio),IOT-MOTION-01,Wireless0 (PT-IOT-NM-1W),Wireless,"SSID OFFICE-IOT, WPA2-PSK/AES"
+W3,AP-IOT,Port 1 (radio),IOT-LIGHT-01,Wireless0 (PT-IOT-NM-1W),Wireless,"SSID OFFICE-IOT, WPA2-PSK/AES"

@@ -1,0 +1,25 @@
+
+
+Switch>
+Switch>enable
+Switch#enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-FL2
+SW-FL2(config)#no ip domain-lookup
+SW-FL2(config)#ip domain-name office.local
+SW-FL2(config)#enable secret G6enable
+SW-FL2(config)#service password-encryption
+SW-FL2(config)#username netadmin privilege 15 secret G6admin
+SW-FL2(config)#banner motd #Authorized access only - SENG423 Group 6 Smart Office#
+SW-FL2(config)#interface vlan 1
+SW-FL2(config-if)# ip address 192.168.1.4 255.255.255.0
+SW-FL2(config-if)# no shutdown
+
+SW-FL2(config-if)# exit
+SW-FL2(config)#ip default-gateway 192.168.1.1
+SW-FL2(config)#end
+SW-FL2#write memory
+Building configuration...
+[OK]
+SW-FL2#

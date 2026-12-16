@@ -1,0 +1,22 @@
+#,Hostname,Type,Packet Tracer model,VLAN,IP address,Addressing,Location,Role
+1,R-EDGE,Router,Cisco ISR 2911,-,Subinterfaces .1 + 198.51.100.1,static,Core rack,"Router-on-a-stick, DHCP, ACLs, Internet edge"
+2,SW-CORE,Switch,Cisco 2960-24TT,99,192.168.99.11,static,Core rack,Aggregation; servers
+3,SW-FL1,Switch,Cisco 2960-24TT,99,192.168.99.12,static,Floor 1,"Access: Admin, Finance, Guest AP"
+4,SW-FL2,Switch,Cisco 2960-24TT,99,192.168.99.13,static,Floor 2,"Access: Eng/IT, IoT"
+5,AP-GUEST,Access Point,AccessPoint-PT,50,- (L2 bridge),-,Floor 1,"SSID OFFICE-GUEST, WPA2-PSK"
+6,AP-IOT,Access Point,AccessPoint-PT,40,- (L2 bridge),-,Floor 2,"SSID OFFICE-IOT, WPA2-PSK"
+7,SRV-IOT,Server,Server-PT,60,192.168.60.10,static,Core rack,"IoT registration server, automation rules, dashboard"
+8,SRV-DNS,Server,Server-PT,60,192.168.60.11,static,Core rack,DNS + intranet HTTP
+9,SRV-INTERNET,Server,Server-PT,-,198.51.100.10,static,Simulated Internet,Public web server
+10,PC-ADM-01,PC,PC-PT,10,DHCP 192.168.10.21-254,DHCP,Floor 1,Administration user
+11,PC-ADM-02,PC,PC-PT,10,DHCP 192.168.10.21-254,DHCP,Floor 1,Administration user
+12,PC-FIN-01,PC,PC-PT,20,DHCP 192.168.20.21-254,DHCP,Floor 1,Finance/HR user (sensitive)
+13,PC-ENG-01,PC,PC-PT,30,DHCP 192.168.30.21-254,DHCP,Floor 2,Engineer (non-admin)
+14,PC-IT-ADMIN,PC,PC-PT,30,192.168.30.10,static,Floor 2,IT administrator workstation
+15,LT-GUEST-01,Laptop,Laptop-PT + WPC300N,50,DHCP 192.168.50.21-254,DHCP,Floor 1 (wireless),Visitor
+16,IOT-MOTION-01,IoT sensor,Motion Detector + PT-IOT-NM-1W,40,DHCP 192.168.40.21-254,DHCP,Floor 2 meeting room (wireless),S1 sensor
+17,IOT-LIGHT-01,IoT actuator,Light + PT-IOT-NM-1W,40,DHCP 192.168.40.21-254,DHCP,Floor 2 meeting room (wireless),S1 actuator
+18,IOT-TEMP-01,IoT sensor,Temperature Monitor,40,DHCP 192.168.40.21-254,DHCP,Floor 2,S2 sensor
+19,IOT-AC-01,IoT actuator,Air Conditioner,40,DHCP 192.168.40.21-254,DHCP,Floor 2,S2 actuator
+20,IOT-SMOKE-01,IoT sensor,Smoke Detector,40,DHCP 192.168.40.21-254,DHCP,Floor 2,S3 sensor
+21,IOT-SIREN-01,IoT actuator,Siren,40,DHCP 192.168.40.21-254,DHCP,Floor 2,S3 actuator

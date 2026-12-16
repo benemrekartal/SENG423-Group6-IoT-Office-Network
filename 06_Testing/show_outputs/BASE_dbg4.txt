@@ -1,0 +1,13 @@
+PC-IT-ADMIN C:\>nslookup iot.office.local
+
+Server: [192.168.1.11]
+Address:  192.168.1.11
+DNS request timed out.
+	timeout was 15000 milli seconds.
+DNS request timed out.
+	timeout was 15000 milli seconds.
+DNS request timed out.
+	timeout was 15000 milli seconds.
+*** Request to 192.168.1.11 timed-out
+
+C:\>

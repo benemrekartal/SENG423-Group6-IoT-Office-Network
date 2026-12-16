@@ -1,0 +1,51 @@
+Switch>enable
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-SPIKE
+SW-SPIKE(config)#vlan 30
+SW-SPIKE(config-vlan)#vlan 40
+SW-SPIKE(config-vlan)#vlan 60
+SW-SPIKE(config-vlan)#vlan 99
+SW-SPIKE(config-vlan)#exit
+SW-SPIKE(config)#interface g0/1
+SW-SPIKE(config-if)#switchport mode trunk
+
+SW-SPIKE(config-if)#interface fa0/1
+SW-SPIKE(config-if)#switchport mode access
+SW-SPIKE(config-if)#switchport access vlan 60
+SW-SPIKE(config-if)#interface fa0/2
+SW-SPIKE(config-if)#switchport mode access
+SW-SPIKE(config-if)#switchport access vlan 30
+SW-SPIKE(config-if)#interface range fa0/5, fa0/10 - 11
+SW-SPIKE(config-if-range)#switchport mode access
+SW-SPIKE(config-if-range)#switchport access vlan 40
+SW-SPIKE(config-if-range)#exit
+SW-SPIKE(config)#ip domain-name office.local
+SW-SPIKE(config)#username netadmin secret G6admin
+SW-SPIKE(config)#crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: SW-SPIKE.office.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]
+*Mar 1 0:1:1.596: %SSH-5-ENABLED: SSH 1.99 has been enabled
+SW-SPIKE(config)#ip ssh version 2
+SW-SPIKE(config)#access-list 10 permit host 192.168.30.10
+SW-SPIKE(config)#line vty 0 15
+SW-SPIKE(config-line)#access-class 10 in
+SW-SPIKE(config-line)#login local
+SW-SPIKE(config-line)#transport input ssh
+SW-SPIKE(config-line)#end
+SW-SPIKE#show line vty 0 15 | include VTY
+               ^
+% Invalid input detected at '^' marker.
+	
+SW-SPIKE#show running-config | section line vty
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 10 in
+ login local
+ transport input ssh
+SW-SPIKE#

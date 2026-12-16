@@ -1,0 +1,124 @@
+if-range)# switchport access vlan 40
+SW-FL2(config-if-range)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/14 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/15 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/16 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/17 but will only
+have effect when the interface is in a non-trunking mode.
+SW-FL2(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface FastEthernet0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/17, changed state to administratively down
+SW-FL2(config-if-range)# exit
+SW-FL2(config)#interface range FastEthernet0/3 - 4
+SW-FL2(config-if-range)# description UNUSED
+SW-FL2(config-if-range)# switchport mode access
+SW-FL2(config-if-range)# switchport access vlan 999
+SW-FL2(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface FastEthernet0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/4, changed state to administratively down
+SW-FL2(config-if-range)# exit
+SW-FL2(config)#interface range FastEthernet0/6 - 9
+SW-FL2(config-if-range)# description UNUSED
+SW-FL2(config-if-range)# switchport mode access
+SW-FL2(config-if-range)# switchport access vlan 999
+SW-FL2(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface FastEthernet0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/9, changed state to administratively down
+SW-FL2(config-if-range)# exit
+SW-FL2(config)#interface range FastEthernet0/18 - 24
+SW-FL2(config-if-range)# description UNUSED
+SW-FL2(config-if-range)# switchport mode access
+SW-FL2(config-if-range)# switchport access vlan 999
+SW-FL2(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface FastEthernet0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/24, changed state to administratively down
+SW-FL2(config-if-range)# exit
+SW-FL2(config)#interface range GigabitEthernet0/2
+SW-FL2(config-if-range)# description UNUSED
+SW-FL2(config-if-range)# switchport mode access
+SW-FL2(config-if-range)# switchport access vlan 999
+SW-FL2(config-if-range)# shutdown
+
+%LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+SW-FL2(config-if-range)# exit
+SW-FL2(config)#interface vlan 99
+SW-FL2(config-if)# description MGMT
+SW-FL2(config-if)# ip address 192.168.99.13 255.255.255.0
+SW-FL2(config-if)# no shutdown
+SW-FL2(config-if)# exit
+SW-FL2(config)#interface vlan 1
+SW-FL2(config-if)# shutdown
+SW-FL2(config-if)# exit
+SW-FL2(config)#ip default-gateway 192.168.99.1
+SW-FL2(config)#access-list 10 remark VTY-IT-ONLY
+SW-FL2(config)#access-list 10 permit host 192.168.30.10
+SW-FL2(config)#crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: SW-FL2.office.local
+
+% The key modulus size is 1024 bits
+% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]
+*Mar 1 0:0:25.718: %SSH-5-ENABLED: SSH 1.99 has been enabled
+SW-FL2(config)#ip ssh version 2
+SW-FL2(config)#line console 0
+SW-FL2(config-line)# login local
+SW-FL2(config-line)# logging synchronous
+SW-FL2(config-line)# exit
+SW-FL2(config)#line vty 0 15
+SW-FL2(config-line)# access-class 10 in
+SW-FL2(config-line)# transport input ssh
+SW-FL2(config-line)# login local
+SW-FL2(config-line)# exit
+SW-FL2(config)#end
+SW-FL2#write memory
+Building configuration...
+[OK]
+SW-FL2#

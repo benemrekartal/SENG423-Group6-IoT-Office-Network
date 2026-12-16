@@ -1,0 +1,11 @@
+Path,Source,Destination,Network,Expected device path (design),Expected device hops,Sim-mode one-way time (s) - ACTUAL,Sim-mode round-trip time (s) - ACTUAL,Realtime ping x100: min (ms),avg (ms),max (ms),Loss % (excluding warm-up),Warm-up failures,Evidence file,Notes
+P1,PC-ADM-01,PC-ADM-02,Baseline (flat),PC-ADM-01 > SW-FL1 > PC-ADM-02,1,,,,,,,,Q-P1-base.png,"Intra-VLAN, same switch"
+P1,PC-ADM-01,PC-ADM-02,Final (segmented),PC-ADM-01 > SW-FL1 > PC-ADM-02,1,,,,,,,,Q-P1-final.png,"Intra-VLAN, same switch"
+P2,PC-ADM-01,PC-FIN-01,Baseline (flat),PC-ADM-01 > SW-FL1 > PC-FIN-01,1,,,,,,,,Q-P2-base.png,Inter-VLAN hairpin through router-on-a-stick
+P2,PC-ADM-01,PC-FIN-01,Final (segmented),PC-ADM-01 > SW-FL1 > SW-CORE > R-EDGE > SW-CORE > SW-FL1 > PC-FIN-01,5,,,,,,,,Q-P2-final.png,Inter-VLAN hairpin through router-on-a-stick
+P3,PC-ADM-01,PC-ENG-01,Baseline (flat),PC-ADM-01 > SW-FL1 > SW-CORE > SW-FL2 > PC-ENG-01,3,,,,,,,,Q-P3-base.png,Cross-floor
+P3,PC-ADM-01,PC-ENG-01,Final (segmented),PC-ADM-01 > SW-FL1 > SW-CORE > R-EDGE > SW-CORE > SW-FL2 > PC-ENG-01,5,,,,,,,,Q-P3-final.png,Cross-floor
+P4,IOT-TEMP-01,SRV-IOT,Baseline (flat),IOT-TEMP-01 > SW-FL2 > SW-CORE > SRV-IOT,2,,,,,,,,Q-P4-base.png,IoT telemetry path
+P4,IOT-TEMP-01,SRV-IOT,Final (segmented),IOT-TEMP-01 > SW-FL2 > SW-CORE > R-EDGE > SW-CORE > SRV-IOT,4,,,,,,,,Q-P4-final.png,IoT telemetry path
+P5,LT-GUEST-01,SRV-INTERNET,Baseline (flat),LT-GUEST-01 > AP-GUEST > SW-FL1 > SW-CORE > R-EDGE > SRV-INTERNET,4,,,,,,,,Q-P5-base.png,Wireless guest to Internet
+P5,LT-GUEST-01,SRV-INTERNET,Final (segmented),LT-GUEST-01 > AP-GUEST > SW-FL1 > SW-CORE > R-EDGE > SRV-INTERNET,4,,,,,,,,Q-P5-final.png,Wireless guest to Internet

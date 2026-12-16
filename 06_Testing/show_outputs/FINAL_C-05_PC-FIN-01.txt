@@ -1,0 +1,24 @@
+PC-FIN-01 C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C961.9577
+   Link-local IPv6 Address.........: FE80::201:C9FF:FE61:9577
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.20.21
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     192.168.20.1
+   DHCP Servers....................: 192.168.20.1
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-11-C3-88-4A-00-01-C9-61-95-77
+   DNS Servers.....................: ::
+                                     192.168.60.11
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.968C.2817
+   Link-local IPv6 Address.........: ::
+ --More-- 

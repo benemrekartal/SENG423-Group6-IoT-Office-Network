@@ -1,0 +1,12 @@
+SRV-INTERNET C:\>ping -n 3 192.168.10.21
+
+Pinging 192.168.10.21 with 32 bytes of data:
+
+Reply from 198.51.100.1: Destination host unreachable.
+Reply from 198.51.100.1: Destination host unreachable.
+Reply from 198.51.100.1: Destination host unreachable.
+
+Ping statistics for 192.168.10.21:
+    Packets: Sent = 3, Received = 0, Lost = 3 (100% loss),
+
+C:\>

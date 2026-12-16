@@ -1,0 +1,13 @@
+PC-ADM-01 C:\>ping -n 4 192.168.40.24
+
+Pinging 192.168.40.24 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.40.24:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>

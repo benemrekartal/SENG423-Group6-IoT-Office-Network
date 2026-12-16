@@ -1,0 +1,22 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-EDGE(config)#ip access-list extended ACL_IOT_IN
+R-EDGE(config-ext-nacl)# permit udp any any eq 67
+R-EDGE(config-ext-nacl)# permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+R-EDGE(config-ext-nacl)# permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+R-EDGE(config-ext-nacl)# deny ip any any
+R-EDGE(config-ext-nacl)# exit
+R-EDGE(config)#interface GigabitEthernet0/0.40
+R-EDGE(config-subif)# ip access-group ACL_IOT_IN in
+R-EDGE(config-subif)# end
+R-EDGE#
+R-EDGE#
+show access-lists ACL_IOT_IN
+Extended IP access list ACL_IOT_IN
+    permit udp any any eq bootps
+    permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+    permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+    deny ip any any
+
+R-EDGE#
+R-EDGE#After restore (no ip access-list extended ACL_IOT_IN + re-paste original block, 0 errors): Alt+mouse IOT-MOTION-01 -> motion state=1, IOT-LIGHT-01 state=2 (On). Dashboard lists all 6 devices green (I-06_after_restore_dashboard.png).

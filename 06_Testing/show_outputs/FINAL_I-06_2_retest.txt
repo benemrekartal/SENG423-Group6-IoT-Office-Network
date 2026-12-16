@@ -1,0 +1,4 @@
+I-06 retest with ACL_IOT_IN line 20 removed:
+ Alt+mouse on IOT-MOTION-01 -> IOT-MOTION-01 state=1 (motion detected), IOT-LIGHT-01 state=0 (stayed Off), re-read 3 s later: same.
+ show access-lists ACL_IOT_IN: deny ip any any 32 -> 127 matches (IoT traffic now hits the final deny).
+ PC-IT-ADMIN dashboard (http://iot.office.local/home.html, after sign-in): device list EMPTY (all 6 devices lost server connection).

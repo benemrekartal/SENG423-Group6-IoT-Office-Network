@@ -1,0 +1,15 @@
+LT-GUEST-01 C:\>ping -n 4 192.168.1.22
+
+Pinging 192.168.1.22 with 32 bytes of data:
+
+Reply from 192.168.1.22: bytes=32 time=17ms TTL=128
+Reply from 192.168.1.22: bytes=32 time=11ms TTL=128
+Reply from 192.168.1.22: bytes=32 time=19ms TTL=128
+Reply from 192.168.1.22: bytes=32 time=18ms TTL=128
+
+Ping statistics for 192.168.1.22:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 11ms, Maximum = 19ms, Average = 16ms
+
+C:\>

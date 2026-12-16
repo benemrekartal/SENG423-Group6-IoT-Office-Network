@@ -1,0 +1,27 @@
+BEFORE:
+show access-lists ACL_IOT_IN
+Extended IP access list ACL_IOT_IN
+    permit udp any any eq bootps
+    permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10 (2125 match(es))
+    permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply (17 match(es))
+    deny ip any any (32 match(es))
+
+R-EDGE#
+R-EDGE#
+REMOVE:
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-EDGE(config)#ip access-list extended ACL_IOT_IN
+R-EDGE(config-ext-nacl)#no 20
+R-EDGE(config-ext-nacl)#end
+R-EDGE#
+R-EDGE#
+AFTER:
+show access-lists ACL_IOT_IN
+Extended IP access list ACL_IOT_IN
+    permit udp any any eq bootps
+    permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply (17 match(es))
+    deny ip any any (32 match(es))
+
+R-EDGE#
+R-EDGE#

@@ -1,0 +1,32 @@
+show access-lists
+Standard IP access list 10
+    10 permit host 192.168.30.10
+Extended IP access list ACL_GUEST_IN
+    10 permit udp any any eq bootps
+    20 permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo (20 match(es))
+    30 permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq domain (2 match(es))
+    40 deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255 (43 match(es))
+    50 permit ip 192.168.50.0 0.0.0.255 any (20 match(es))
+Extended IP access list ACL_SERVERS_OUT
+    10 permit tcp host 192.168.30.10 host 192.168.60.10 eq www (763 match(es))
+    20 permit icmp host 192.168.30.10 host 192.168.60.10 (9 match(es))
+    30 permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10 (2228 match(es))
+    40 deny ip any host 192.168.60.10 (21 match(es))
+    50 permit ip any any (36 match(es))
+Extended IP access list ACL_MGMT_OUT
+    10 permit ip host 192.168.30.10 192.168.99.0 0.0.0.255 (30 match(es))
+    20 deny ip any any (18 match(es))
+Extended IP access list ACL_INTERNET_IN
+    10 permit tcp any 192.168.0.0 0.0.255.255 established (6 match(es))
+    20 permit icmp any 192.168.0.0 0.0.255.255 echo-reply (6 match(es))
+    30 permit icmp any 192.168.0.0 0.0.255.255 unreachable
+    40 permit icmp any host 198.51.100.1 echo-reply
+    50 deny ip any any (7 match(es))
+Extended IP access list ACL_IOT_IN
+    10 permit udp any any eq bootps
+    20 permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10 (145 match(es))
+    30 permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+    40 deny ip any any
+
+R-EDGE#
+R-EDGE#

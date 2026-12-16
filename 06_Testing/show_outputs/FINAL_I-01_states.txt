@@ -1,0 +1,4 @@
+I-01 (S1) Alt+mouse over IOT-MOTION-01 at t=0
+t=0s IOT-MOTION-01 state=1, IOT-LIGHT-01 state=2 (On)
+
+t+5s IOT-MOTION-01: state=0 IOT-LIGHT-01: state=0

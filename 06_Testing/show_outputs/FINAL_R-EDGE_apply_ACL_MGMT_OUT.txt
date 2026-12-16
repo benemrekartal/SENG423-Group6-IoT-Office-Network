@@ -1,0 +1,8 @@
+
+show access-lists ACL_MGMT_OUT
+Extended IP access list ACL_MGMT_OUT
+    permit ip host 192.168.30.10 192.168.99.0 0.0.0.255
+    deny ip any any
+
+R-EDGE#
+R-EDGE#

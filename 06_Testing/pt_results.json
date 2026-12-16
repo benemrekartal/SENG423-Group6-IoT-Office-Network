@@ -1,0 +1,535 @@
+{
+ "source": "06_Testing/Test_Plan_and_Results.xlsx",
+ "date": "2026-12-09",
+ "tests": {
+  "C-01": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - 4/4 replies from 192.168.10.22",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-01.txt",
+   "notes": null
+  },
+  "C-02": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - 4/4 replies from 192.168.30.10",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-02.txt",
+   "notes": null
+  },
+  "C-03": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - ping 4/4; tracert hop 1 = 192.168.10.1, hop 2 = 192.168.20.21",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-03.txt; show_outputs/FINAL_C-03_tracert.txt",
+   "notes": null
+  },
+  "C-04": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - 4/4 replies from 192.168.30.21",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-04.txt",
+   "notes": null
+  },
+  "C-05": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - ADM-01 .10.21, ADM-02 .10.22, FIN-01 .20.21, ENG-01 .30.21, LT-GUEST-01 .50.21 (Wireless0); GW = VLAN .1, DNS 192.168.60.11; R-EDGE binding table lists 11 leases incl. 6 IoT (.40.21-.26)",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-05_*.txt (5 clients) + FINAL_C-05_R-EDGE_show_ip_dhcp_binding.txt",
+   "notes": "PC-IT-ADMIN is static (192.168.30.10) by design"
+  },
+  "C-06": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - page \"Group 6 Intranet\" loaded by name",
+   "pf": "PASS",
+   "evidence": "C-06.png",
+   "notes": null
+  },
+  "C-07": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - page \"Public Internet Web Server\" loaded by name",
+   "pf": "PASS",
+   "evidence": "C-07.png",
+   "notes": null
+  },
+  "C-08": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - page \"Public Internet Web Server\" loaded by name from wireless guest",
+   "pf": "PASS",
+   "evidence": "C-08.png",
+   "notes": null
+  },
+  "C-09": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - all 6 devices listed with green status on SRV-IOT dashboard with all 5 ACLs applied",
+   "pf": "PASS",
+   "evidence": "C-09.png (C-09_pre-ACL_registered.png = before ACLs)",
+   "notes": null
+  },
+  "C-10": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - SSH login as netadmin to SW-FL1 (show users lists vty session)",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-10.txt",
+   "notes": null
+  },
+  "C-11": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - login page, then device list after sign-in (iotadmin)",
+   "pf": "PASS",
+   "evidence": "C-11.png; C-11_login_page.png",
+   "notes": null
+  },
+  "C-12": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - 4/4 replies from 192.168.40.24",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-12.txt",
+   "notes": null
+  },
+  "C-13": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - 4/4 replies from 192.168.50.1",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_C-13.txt",
+   "notes": null
+  },
+  "C-14": {
+   "cat": "Connectivity",
+   "actual": "SUCCESS - Simple PDU Last Status \"Successful\"",
+   "pf": "PASS",
+   "evidence": "C-14_S-04_S-05_S-06_S-12_IoT_PDUs_b.png (PDU #5)",
+   "notes": "PDUs #0-4 were ARP warm-ups; measured PDUs #5-9"
+  },
+  "S-01": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-01.txt",
+   "notes": "ACL_GUEST_IN line 40"
+  },
+  "S-02": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-02.txt",
+   "notes": "ACL_GUEST_IN line 40"
+  },
+  "S-03": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-03.txt",
+   "notes": "ACL_GUEST_IN line 40"
+  },
+  "S-04": {
+   "cat": "Security",
+   "actual": "BLOCKED - Simple PDU Last Status \"Failed\"",
+   "pf": "PASS",
+   "evidence": "C-14_S-04_S-05_S-06_S-12_IoT_PDUs_b.png (PDU #6)",
+   "notes": "ACL_IOT_IN line 40"
+  },
+  "S-05": {
+   "cat": "Security",
+   "actual": "BLOCKED - Simple PDU Last Status \"Failed\"",
+   "pf": "PASS",
+   "evidence": "C-14_S-04_S-05_S-06_S-12_IoT_PDUs_b.png (PDU #7)",
+   "notes": "ACL_IOT_IN line 40"
+  },
+  "S-06": {
+   "cat": "Security",
+   "actual": "BLOCKED - Simple PDU Last Status \"Failed\"",
+   "pf": "PASS",
+   "evidence": "C-14_S-04_S-05_S-06_S-12_IoT_PDUs_b.png (PDU #8)",
+   "notes": "ACL_IOT_IN line 40"
+  },
+  "S-07": {
+   "cat": "Security",
+   "actual": "BLOCKED - \"% Connection timed out\"",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-07.txt",
+   "notes": "ACL_MGMT_OUT line 20"
+  },
+  "S-08": {
+   "cat": "Security",
+   "actual": "BLOCKED - browser shows \"Request Timeout\"",
+   "pf": "PASS",
+   "evidence": "S-08.png",
+   "notes": "ACL_SERVERS_OUT line 40"
+  },
+  "S-09": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-09.txt",
+   "notes": "reply dropped by ACL_IOT_IN (only echo-reply to 192.168.30.10 permitted)"
+  },
+  "S-10": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-10.txt",
+   "notes": "reply dropped by ACL_GUEST_IN line 40; first S-10 read was stale (S-09 still running) and was discarded, re-run with 30 s wait"
+  },
+  "S-11": {
+   "cat": "Security",
+   "actual": "BLOCKED - browser shows \"Request Timeout\"",
+   "pf": "PASS",
+   "evidence": "S-11.png",
+   "notes": "DNS permitted but HTTP to 192.168.60.11 denied by ACL_GUEST_IN line 40"
+  },
+  "S-12": {
+   "cat": "Security",
+   "actual": "BLOCKED - Simple PDU Last Status \"Failed\"",
+   "pf": "PASS",
+   "evidence": "C-14_S-04_S-05_S-06_S-12_IoT_PDUs_b.png (PDU #9)",
+   "notes": "ACL_IOT_IN line 40"
+  },
+  "S-13": {
+   "cat": "Security",
+   "actual": "BLOCKED - 0/4, request timed out",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-13.txt",
+   "notes": "ACL_INTERNET_IN line 50"
+  },
+  "S-14": {
+   "cat": "Security",
+   "actual": "CAPTURED - every list shows hits on its deny line (GUEST 43, SERVERS 21, MGMT 18, INTERNET 7) and permit lines",
+   "pf": "PASS",
+   "evidence": "show_outputs/FINAL_S-14_R-EDGE_show_access-lists.txt",
+   "notes": "ACL_IOT_IN counters restarted after the I-06 delete/re-paste (deny had 127 matches before restore, see FINAL_I-06_*.txt)"
+  },
+  "I-01": {
+   "cat": "IoT",
+   "actual": "SUCCESS - motion state 0->1, IOT-LIGHT-01 state 0->2 (On); light Off again ~5 s after motion stopped (S1_LIGHT_OFF)",
+   "pf": "PASS",
+   "evidence": "I-01_before_during_after.png; show_outputs/FINAL_I-01_states.txt",
+   "notes": "Trigger: Option key held + mouse moved over sensor"
+  },
+  "I-02": {
+   "cat": "IoT",
+   "actual": "SUCCESS - ambient raised to ~42 C: dashboard AC On=green at 41.2 C; at 23.2 C (<24) AC On=red (Off)",
+   "pf": "PASS",
+   "evidence": "I-02_AC_on_above_26.png; I-02_AC_off_below_24.png; show_outputs/FINAL_I-02_temperature_log.txt",
+   "notes": "Deviation: temperature raised by scripted environment manual adjustment (PT JS API setManualAdjustment on container Corporate Office 2), equivalent of Physical > Environment. Temperature also falls back toward baseline on its own, so the fall is not claimed as proof of AC cooling"
+  },
+  "I-03": {
+   "cat": "IoT",
+   "actual": "SUCCESS - smoke 52 %: detector Alarm=true and IOT-SIREN-01 On; at 37.7 % Alarm=false and siren Off",
+   "pf": "PASS",
+   "evidence": "I-03_siren_on_smoke_alarm.png; I-03_siren_off_smoke_cleared.png; I-03_before_no_smoke.png; show_outputs/FINAL_I-03_smoke_log.txt",
+   "notes": "Same scripted environment adjustment (Smoke). First attempt at 40 % stayed below detector alarm threshold"
+  },
+  "I-04": {
+   "cat": "IoT",
+   "actual": "SUCCESS - dashboard Status=On changed IOT-LIGHT-01 state 0->2 and canvas lamp lit",
+   "pf": "PASS",
+   "evidence": "I-04_dashboard_on.png; I-04_light_on_canvas.png; show_outputs/FINAL_I-04_light_state.txt",
+   "notes": "With S1_LIGHT_OFF enabled the server rule immediately overrides the manual On (motion=false); rule disabled temporarily for the test (I-04_rule_S1_LIGHT_OFF_temporarily_disabled.png) and re-enabled afterwards"
+  },
+  "I-05": {
+   "cat": "IoT",
+   "actual": "SUCCESS - IoT TCP path IOT-MOTION-01 > AP-IOT > SW-FL2 > SW-CORE > R-EDGE > SW-CORE > SRV-IOT, then SRV-IOT > ... > R-EDGE > ... > AP-IOT > IOT-LIGHT-01 (0.000-0.017 s); TCP dst port 31000",
+   "pf": "PASS",
+   "evidence": "I-05.png; I-05_sim_eventlist_a.png; I-05_sim_eventlist_b.png; show_outputs/FINAL_I-05_sim_eventlist.txt",
+   "notes": "PT IoT registration/control uses TCP 31000 (line 20 could be tightened to eq 31000)"
+  },
+  "I-06": {
+   "cat": "IoT",
+   "actual": "BLOCKED as expected - with line 20 removed motion detected but light stayed Off, deny counter 32->127, dashboard device list empty; after restoring the ACL all 6 devices green and S1 works again",
+   "pf": "PASS",
+   "evidence": "I-06_motion_no_light.png; I-06_after_line20_removed_dashboard_empty.png; I-06_after_restore_dashboard.png; show_outputs/FINAL_I-06_1/2/3*.txt",
+   "notes": "Restore re-pasted the whole ACL block; this overwrote show_outputs/FINAL_R-EDGE_apply_ACL_IOT_IN.txt (the original step-2 apply also returned 0 errors; its regression pings remain in ACLSTEP_2_IOT_*.txt)"
+  }
+ },
+ "baseline": {
+  "B-S-01": {
+   "Test ID": "B-S-01",
+   "Flat-network equivalent": "LT-GUEST-01 -> PC-FIN-01 (ping dest IP) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - LT-GUEST-01 ping 192.168.1.22 (PC-FIN-01): 4/4 replies, avg 16 ms",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-01.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1)."
+  },
+  "B-S-02": {
+   "Test ID": "B-S-02",
+   "Flat-network equivalent": "LT-GUEST-01 -> SRV-IOT (ping 192.168.60.10) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - ping 192.168.1.10 (SRV-IOT): 4/4 replies, avg 33 ms",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-02.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1)."
+  },
+  "B-S-03": {
+   "Test ID": "B-S-03",
+   "Flat-network equivalent": "LT-GUEST-01 -> SW-CORE (ping 192.168.99.11) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - ping 192.168.1.2 (SW-CORE VLAN1): 3/4 replies",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-03.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). First echo lost to ARP resolution (no warm-up sent to this address)"
+  },
+  "B-S-04": {
+   "Test ID": "B-S-04",
+   "Flat-network equivalent": "IOT-TEMP-01 -> PC-FIN-01 (Simple PDU from IOT-TEMP-01 to PC-FIN-01 (compromised-device scenario)) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - Simple PDU IOT-TEMP-01 -> PC-FIN-01: Successful",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-04_05_06_12_IoT_PDUs.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). PDU list row 4 (row 0 = earlier warm-up)"
+  },
+  "B-S-05": {
+   "Test ID": "B-S-05",
+   "Flat-network equivalent": "IOT-TEMP-01 -> SRV-INTERNET (Simple PDU IOT-TEMP-01 -> 198.51.100.10) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - Simple PDU IOT-TEMP-01 -> SRV-INTERNET: Successful",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-04_05_06_12_IoT_PDUs.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). PDU list row 5 (row 1 = warm-up, also Successful)"
+  },
+  "B-S-06": {
+   "Test ID": "B-S-06",
+   "Flat-network equivalent": "IOT-TEMP-01 -> PC-ADM-01 (Simple PDU IOT-TEMP-01 -> PC-ADM-01) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - Simple PDU IOT-TEMP-01 -> PC-ADM-01: Successful",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-04_05_06_12_IoT_PDUs.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). PDU list row 6 (row 2 = warm-up)"
+  },
+  "B-S-07": {
+   "Test ID": "B-S-07",
+   "Flat-network equivalent": "PC-ENG-01 -> SW-FL1 (ssh -l netadmin 192.168.99.12) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "REACHABLE - ping 192.168.1.3 (SW-FL1): 4/4 replies; ssh -l netadmin 192.168.1.3 -> TCP reached the switch, then '[Connection to 192.168.1.3 closed by foreign host]'",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-07ping.txt; show_outputs/BASE_B-S-07.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). SSH fails only because the baseline switch config has no RSA key/VTY login (not configured), not because of any network isolation"
+  },
+  "B-S-08": {
+   "Test ID": "B-S-08",
+   "Flat-network equivalent": "PC-FIN-01 -> SRV-IOT (Web Browser: http://iot.office.local) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - PC-FIN-01 browser http://iot.office.local loaded 'Registration Server Login' page",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-08.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). IoT service enabled on SRV-IOT in baseline for comparability"
+  },
+  "B-S-09": {
+   "Test ID": "B-S-09",
+   "Flat-network equivalent": "PC-ADM-01 -> IOT-TEMP-01 (ping dest IP) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - PC-ADM-01 ping 192.168.1.26 (IOT-TEMP-01): 4/4 replies",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-09.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1)."
+  },
+  "B-S-10": {
+   "Test ID": "B-S-10",
+   "Flat-network equivalent": "PC-ADM-01 -> LT-GUEST-01 (ping dest IP) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - PC-ADM-01 ping 192.168.1.25 (LT-GUEST-01): 4/4 replies, avg 39 ms",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-10.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1)."
+  },
+  "B-S-11": {
+   "Test ID": "B-S-11",
+   "Flat-network equivalent": "LT-GUEST-01 -> SRV-DNS (Web Browser: http://intranet.office.local) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - LT-GUEST-01 browser http://intranet.office.local loaded 'Group 6 Intranet' page",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-11.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1)."
+  },
+  "B-S-12": {
+   "Test ID": "B-S-12",
+   "Flat-network equivalent": "IOT-TEMP-01 -> SW-FL2 (Simple PDU IOT-TEMP-01 -> 192.168.99.13) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - Simple PDU IOT-TEMP-01 -> SW-FL2 (192.168.1.4): Successful",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "07_Screenshots/B-S-04_05_06_12_IoT_PDUs.png",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). PDU list row 7; warm-up row 3 FAILED (ARP), recorded as warm-up failure"
+  },
+  "B-S-13": {
+   "Test ID": "B-S-13",
+   "Flat-network equivalent": "SRV-INTERNET -> PC-ADM-01 (SRV-INTERNET Command Prompt: ping dest IP) on 192.168.1.0/24",
+   "Expected in baseline (no isolation)": "Traffic expected to SUCCEED (no VLANs/ACLs) - must be measured",
+   "ACTUAL RESULT (PT)": "SUCCEEDED - SRV-INTERNET ping 192.168.1.23 (PC-ADM-01): 4/4 replies",
+   "Isolated? (Y/N)": "N",
+   "Evidence file name": "show_outputs/BASE_B-S-13.txt",
+   "Notes": "Measured 2026-12-09 in G6_baseline_flat.pkt (PT 9.0.1). 1 warm-up ping timed out before the measured run"
+  }
+ },
+ "delay": [
+  {
+   "Path": "P1",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-ADM-02",
+   "Network": "Baseline (flat)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > PC-ADM-02",
+   "Expected device hops": 1,
+   "Sim-mode one-way time (s) - ACTUAL": "0.002",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.004",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 0,
+   "max (ms)": 29,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P1-base.png",
+   "Notes": "Constant Delay ON (PT default); ICMP filter. show_outputs/BASE_P1_ping100.txt"
+  },
+  {
+   "Path": "P1",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-ADM-02",
+   "Network": "Final (segmented)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > PC-ADM-02",
+   "Expected device hops": 1,
+   "Sim-mode one-way time (s) - ACTUAL": "0.002",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.004",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 1,
+   "max (ms)": 25,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P1-final.png",
+   "Notes": "Intra-VLAN, same switch. Constant Delay ON; ICMP filter. show_outputs/FINAL_P1_ping100.txt. SW-FL1 also flooded the request to SW-CORE (MAC entry aged)"
+  },
+  {
+   "Path": "P2",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-FIN-01",
+   "Network": "Baseline (flat)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > PC-FIN-01",
+   "Expected device hops": 1,
+   "Sim-mode one-way time (s) - ACTUAL": "0.002",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.004",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 3,
+   "max (ms)": 66,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P2-base.png",
+   "Notes": "Constant Delay ON (PT default); ICMP filter. show_outputs/BASE_P2_ping100.txt"
+  },
+  {
+   "Path": "P2",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-FIN-01",
+   "Network": "Final (segmented)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > SW-CORE > R-EDGE > SW-CORE > SW-FL1 > PC-FIN-01",
+   "Expected device hops": 5,
+   "Sim-mode one-way time (s) - ACTUAL": "0.006",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.012",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 1,
+   "max (ms)": 27,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P2-final.png; Q-P2-final_top.png",
+   "Notes": "Hairpin through R-EDGE observed as designed (5 hops). show_outputs/FINAL_P2_ping100.txt"
+  },
+  {
+   "Path": "P3",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-ENG-01",
+   "Network": "Baseline (flat)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > SW-CORE > SW-FL2 > PC-ENG-01",
+   "Expected device hops": 3,
+   "Sim-mode one-way time (s) - ACTUAL": "0.004",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.008",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 1,
+   "max (ms)": 26,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P3-base.png",
+   "Notes": "Constant Delay ON (PT default); ICMP filter. show_outputs/BASE_P3_ping100.txt; request flooded by SW-FL2 (MAC entry aged)"
+  },
+  {
+   "Path": "P3",
+   "Source": "PC-ADM-01",
+   "Destination": "PC-ENG-01",
+   "Network": "Final (segmented)",
+   "Expected device path (design)": "PC-ADM-01 > SW-FL1 > SW-CORE > R-EDGE > SW-CORE > SW-FL2 > PC-ENG-01",
+   "Expected device hops": 5,
+   "Sim-mode one-way time (s) - ACTUAL": "0.006",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.012",
+   "Realtime ping x100: min (ms)": 0,
+   "avg (ms)": 0,
+   "max (ms)": 19,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P3-final.png; Q-P3-final_top.png",
+   "Notes": "Path via R-EDGE as designed; request also flooded at SW-CORE/SW-FL2. show_outputs/FINAL_P3_ping100.txt"
+  },
+  {
+   "Path": "P4",
+   "Source": "IOT-TEMP-01",
+   "Destination": "SRV-IOT",
+   "Network": "Baseline (flat)",
+   "Expected device path (design)": "IOT-TEMP-01 > SW-FL2 > SW-CORE > SRV-IOT",
+   "Expected device hops": 2,
+   "Sim-mode one-way time (s) - ACTUAL": "0.003 (0.009 incl. 0.006 s ARP wait)",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.006 (0.012 incl. ARP wait)",
+   "Realtime ping x100: min (ms)": "n/a",
+   "avg (ms)": "n/a",
+   "max (ms)": "n/a",
+   "Loss % (excluding warm-up)": "n/a",
+   "Warm-up failures": "n/a",
+   "Evidence file": "Q-P4-base.png",
+   "Notes": "Constant Delay ON (PT default); ICMP filter. IoT device has no command prompt: Realtime ping x100 not possible"
+  },
+  {
+   "Path": "P4",
+   "Source": "IOT-TEMP-01",
+   "Destination": "SRV-IOT",
+   "Network": "Final (segmented)",
+   "Expected device path (design)": "IOT-TEMP-01 > SW-FL2 > SW-CORE > R-EDGE > SW-CORE > SRV-IOT",
+   "Expected device hops": 4,
+   "Sim-mode one-way time (s) - ACTUAL": "0.005",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.010",
+   "Realtime ping x100: min (ms)": "n/a",
+   "avg (ms)": "n/a",
+   "max (ms)": "n/a",
+   "Loss % (excluding warm-up)": "n/a",
+   "Warm-up failures": "n/a",
+   "Evidence file": "Q-P4-final.png",
+   "Notes": "IoT device has no command prompt: Realtime ping x100 not possible. ARP already cached"
+  },
+  {
+   "Path": "P5",
+   "Source": "LT-GUEST-01",
+   "Destination": "SRV-INTERNET",
+   "Network": "Baseline (flat)",
+   "Expected device path (design)": "LT-GUEST-01 > AP-GUEST > SW-FL1 > SW-CORE > R-EDGE > SRV-INTERNET",
+   "Expected device hops": 4,
+   "Sim-mode one-way time (s) - ACTUAL": "0.005",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.010",
+   "Realtime ping x100: min (ms)": 6,
+   "avg (ms)": 161,
+   "max (ms)": 587,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P5-base.png",
+   "Notes": "Constant Delay ON (PT default); ICMP filter. show_outputs/BASE_P5_ping100.txt"
+  },
+  {
+   "Path": "P5",
+   "Source": "LT-GUEST-01",
+   "Destination": "SRV-INTERNET",
+   "Network": "Final (segmented)",
+   "Expected device path (design)": "LT-GUEST-01 > AP-GUEST > SW-FL1 > SW-CORE > R-EDGE > SRV-INTERNET",
+   "Expected device hops": 4,
+   "Sim-mode one-way time (s) - ACTUAL": "0.005",
+   "Sim-mode round-trip time (s) - ACTUAL": "0.010",
+   "Realtime ping x100: min (ms)": 13,
+   "avg (ms)": 27,
+   "max (ms)": 105,
+   "Loss % (excluding warm-up)": 0,
+   "Warm-up failures": 0,
+   "Evidence file": "Q-P5-final.png; Q-P5-final_top.png",
+   "Notes": "Same path as baseline. show_outputs/FINAL_P5_ping100.txt"
+  }
+ ]
+}

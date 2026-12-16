@@ -1,0 +1,16 @@
+show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.22    000A.F3C7.54E6           --                     Automatic
+192.168.10.21    0060.2FC9.15A9           --                     Automatic
+192.168.20.21    0001.C961.9577           --                     Automatic
+192.168.30.21    00D0.9775.3D16           --                     Automatic
+192.168.40.21    0030.A3BB.8BE3           --                     Automatic
+192.168.40.23    00D0.BC2A.B855           --                     Automatic
+192.168.40.22    000A.F3C3.24BC           --                     Automatic
+192.168.40.24    0009.7C4A.0908           --                     Automatic
+192.168.40.25    00D0.D34C.9523           --                     Automatic
+192.168.40.26    0001.6337.9B19           --                     Automatic
+192.168.50.21    000A.F3C1.5D11           --                     Automatic
+R-EDGE#
+R-EDGE#

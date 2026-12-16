@@ -1,0 +1,16 @@
+PC-IT-ADMIN C:\>ssh -l netadmin 192.168.99.12
+
+Password: 
+
+Authorized access only - SENG423 Group 6 Smart Office
+
+SW-FL1#show users
+    Line       User       Host(s)              Idle       Location
+   0 con 0                idle                 1193046:28:15 
+*  2 vty 0     netadmin   idle                 00:00:00 
+
+  Interface    User               Mode         Idle     Peer Address
+SW-FL1#exit
+
+[Connection to 192.168.99.12 closed by foreign host]
+C:\>

@@ -1,0 +1,1 @@
+PC-IT-ADMIN C:\>nslookup iot.office.local

@@ -1,0 +1,1071 @@
+{
+  "matrix": [
+    {
+      "src": "ADMIN",
+      "dst": "ADMIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "FIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "ENG",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 50 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "ADMIN",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 20 permit; no ACL"
+    },
+    {
+      "src": "FIN",
+      "dst": "ADMIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "FIN",
+      "dst": "FIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "FIN",
+      "dst": "ENG",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "FIN",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "FIN",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "FIN",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "FIN",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 50 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "FIN",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "FIN",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "FIN",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 20 permit; no ACL"
+    },
+    {
+      "src": "ENG",
+      "dst": "ADMIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ENG",
+      "dst": "FIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ENG",
+      "dst": "ENG",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "ENG",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "src": "ENG",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "ENG",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "ENG",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 50 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ENG",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "ENG",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "ENG",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 20 permit; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "ADMIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "FIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "ENG",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "src": "ITADM",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "ITADM",
+      "dst": "IOT",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_IOT_IN line 30 permit; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "ITADM",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 50 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "IOTSRV",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 20 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "MGMT",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; ACL_MGMT_OUT line 10 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "ITADM",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 20 permit; no ACL"
+    },
+    {
+      "src": "IOT",
+      "dst": "ADMIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "FIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "ENG",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "ITADM",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "IOT",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "IOT",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "DNS",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "IOTSRV",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: ACL_IOT_IN line 20 permit; ACL_SERVERS_OUT line 30 permit | reply: no ACL; no ACL"
+    },
+    {
+      "src": "IOT",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "IOT",
+      "dst": "INET",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "ADMIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "FIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "ENG",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "ITADM",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "GUEST",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "GUEST",
+      "dst": "DNS",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "GUEST",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: ACL_GUEST_IN line 50 permit; no ACL | reply: ACL_INTERNET_IN line 20 permit; no ACL"
+    },
+    {
+      "src": "DNS",
+      "dst": "ADMIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_SERVERS_OUT line 50 permit"
+    },
+    {
+      "src": "DNS",
+      "dst": "FIN",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_SERVERS_OUT line 50 permit"
+    },
+    {
+      "src": "DNS",
+      "dst": "ENG",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_SERVERS_OUT line 50 permit"
+    },
+    {
+      "src": "DNS",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_SERVERS_OUT line 50 permit"
+    },
+    {
+      "src": "DNS",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "DNS",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "DNS",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "DNS",
+      "dst": "IOTSRV",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "src": "DNS",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "DNS",
+      "dst": "INET",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 20 permit; ACL_SERVERS_OUT line 50 permit"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "ADMIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "FIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "ENG",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_SERVERS_OUT line 20 permit"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "IOT",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: ACL_IOT_IN line 20 permit; ACL_SERVERS_OUT line 30 permit"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "DNS",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "IOTSRV",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "IOTSRV",
+      "dst": "INET",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "ADMIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "FIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "ENG",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "ITADM",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; ACL_MGMT_OUT line 10 permit"
+    },
+    {
+      "src": "MGMT",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "DNS",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "src": "MGMT",
+      "dst": "MGMT",
+      "intent": "Y",
+      "computed": "Y",
+      "match": true,
+      "why": "same zone"
+    },
+    {
+      "src": "MGMT",
+      "dst": "INET",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "reply blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "ADMIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "FIN",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "ENG",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "ITADM",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "IOT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "GUEST",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "DNS",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "IOTSRV",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "src": "INET",
+      "dst": "MGMT",
+      "intent": "N",
+      "computed": "N",
+      "match": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    }
+  ],
+  "tests": [
+    {
+      "id": "C-01",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "id": "C-02",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "id": "C-03",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-04",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; no ACL | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-05",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (dhcp): verify in Packet Tracer"
+    },
+    {
+      "id": "C-06",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 50 permit | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-07",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; no ACL | reply: ACL_INTERNET_IN line 10 permit; no ACL"
+    },
+    {
+      "id": "C-08",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: ACL_GUEST_IN line 50 permit; no ACL | reply: ACL_INTERNET_IN line 10 permit; no ACL"
+    },
+    {
+      "id": "C-09",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: ACL_IOT_IN line 20 permit; ACL_SERVERS_OUT line 30 permit | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-10",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; ACL_MGMT_OUT line 10 permit | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-11",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; ACL_SERVERS_OUT line 10 permit | reply: no ACL; no ACL"
+    },
+    {
+      "id": "C-12",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: no ACL; no ACL | reply: ACL_IOT_IN line 30 permit; no ACL"
+    },
+    {
+      "id": "C-13",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: same subnet (switched, router not involved) | reply: same subnet (switched, router not involved)"
+    },
+    {
+      "id": "C-14",
+      "expect": "allow",
+      "computed": "allow",
+      "agree": true,
+      "why": "request: ACL_IOT_IN line 20 permit; ACL_SERVERS_OUT line 30 permit | reply: no ACL; no ACL"
+    },
+    {
+      "id": "S-01",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "id": "S-02",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "id": "S-03",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "id": "S-04",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "id": "S-05",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "id": "S-06",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "id": "S-07",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.99 OUT: ACL_MGMT_OUT line 20 deny"
+    },
+    {
+      "id": "S-08",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.60 OUT: ACL_SERVERS_OUT line 40 deny"
+    },
+    {
+      "id": "S-09",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "reply blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "id": "S-10",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "reply blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "id": "S-11",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.50 IN: ACL_GUEST_IN line 40 deny"
+    },
+    {
+      "id": "S-12",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/0.40 IN: ACL_IOT_IN line 40 deny"
+    },
+    {
+      "id": "S-13",
+      "expect": "block",
+      "computed": "block",
+      "agree": true,
+      "why": "request blocked - GigabitEthernet0/1 IN: ACL_INTERNET_IN line 50 deny"
+    },
+    {
+      "id": "S-14",
+      "expect": "info",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (show): verify in Packet Tracer"
+    },
+    {
+      "id": "I-01",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    },
+    {
+      "id": "I-02",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    },
+    {
+      "id": "I-03",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    },
+    {
+      "id": "I-04",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    },
+    {
+      "id": "I-05",
+      "expect": "allow",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    },
+    {
+      "id": "I-06",
+      "expect": "block",
+      "computed": "n/a",
+      "agree": null,
+      "why": "Not statically modelled (iot): verify in Packet Tracer"
+    }
+  ],
+  "dhcp": [
+    {
+      "vlan": 10,
+      "ok": true,
+      "why": "no ACL"
+    },
+    {
+      "vlan": 20,
+      "ok": true,
+      "why": "no ACL"
+    },
+    {
+      "vlan": 30,
+      "ok": true,
+      "why": "no ACL"
+    },
+    {
+      "vlan": 40,
+      "ok": true,
+      "why": "ACL_IOT_IN line 10 permit"
+    },
+    {
+      "vlan": 50,
+      "ok": true,
+      "why": "ACL_GUEST_IN line 10 permit"
+    }
+  ],
+  "summary": {
+    "matrixCells": 99,
+    "matrixMismatches": 0,
+    "testsModelled": 26,
+    "testsAgree": 26,
+    "dhcpOk": true,
+    "shadowedLines": []
+  }
+}

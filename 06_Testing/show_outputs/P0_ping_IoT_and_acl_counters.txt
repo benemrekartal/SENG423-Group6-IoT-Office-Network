@@ -1,0 +1,27 @@
+
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ping -n 4 192.168.40.21
+
+Pinging 192.168.40.21 with 32 bytes of data:
+
+Reply from 192.168.40.21: bytes=32 time<1ms TTL=254
+Reply from 192.168.40.21: bytes=32 time=13ms TTL=254
+Reply from 192.168.40.21: bytes=32 time<1ms TTL=254
+Reply from 192.168.40.21: bytes=32 time<1ms TTL=254
+
+Ping statistics for 192.168.40.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 13ms, Average = 3ms
+
+C:\>
+show access-lists
+Extended IP access list ACL_TEST
+    10 permit tcp any any established (32 match(es))
+    20 permit icmp any any echo
+    30 permit icmp any any echo-reply (4 match(es))
+    40 permit icmp any any unreachable
+    50 permit udp any host 192.168.60.11 eq domain
+    60 deny ip any any
+
+R-SPIKE#

@@ -1,0 +1,1 @@
+After PC-IT-ADMIN dashboard click Status=On (rule S1_LIGHT_OFF temporarily disabled): IOT-LIGHT-01 custom var state=2 (On); before: state=0

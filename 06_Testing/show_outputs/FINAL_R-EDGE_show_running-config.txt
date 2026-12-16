@@ -1,0 +1,201 @@
+show running-config
+Building configuration...
+
+Current configuration : 4263 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R-EDGE
+!
+!
+!
+enable secret 5 $1$mERr$MNOMwnl3UfZ.1MdBf69860
+!
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp excluded-address 192.168.20.1 192.168.20.20
+ip dhcp excluded-address 192.168.30.1 192.168.30.20
+ip dhcp excluded-address 192.168.40.1 192.168.40.20
+ip dhcp excluded-address 192.168.50.1 192.168.50.20
+!
+ip dhcp pool POOL_V10_ADMIN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.60.11
+ip dhcp pool POOL_V20_FINANCE_HR
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.60.11
+ip dhcp pool POOL_V30_ENG_IT
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.60.11
+ip dhcp pool POOL_V40_IOT
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 192.168.60.11
+ip dhcp pool POOL_V50_GUEST
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.1
+ dns-server 192.168.60.11
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username netadmin privilege 15 secret 5 $1$mERr$bVWni.RgdQRmeMc..vVxJ.
+!
+!
+license udi pid CISCO2911/K9 sn FTX15249MTL-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name office.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description TRUNK-TO-SW-CORE-G0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ description GW-VLAN10-ADMIN
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description GW-VLAN20-FINANCE-HR
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ description GW-VLAN30-ENG-IT
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+!
+interface GigabitEthernet0/0.40
+ description GW-VLAN40-IOT
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+ ip access-group ACL_IOT_IN in
+!
+interface GigabitEthernet0/0.50
+ description GW-VLAN50-GUEST
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+ ip access-group ACL_GUEST_IN in
+!
+interface GigabitEthernet0/0.60
+ description GW-VLAN60-SERVERS
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+ ip access-group ACL_SERVERS_OUT out
+!
+interface GigabitEthernet0/0.99
+ description GW-VLAN99-MGMT
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+ ip access-group ACL_MGMT_OUT out
+!
+interface GigabitEthernet0/1
+ description LINK-TO-SRV-INTERNET
+ ip address 198.51.100.1 255.255.255.0
+ ip access-group ACL_INTERNET_IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 10 remark VTY-IT-ONLY
+access-list 10 permit host 192.168.30.10
+ip access-list extended ACL_GUEST_IN
+ permit udp any any eq bootps
+ permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+ permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq domain
+ deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip 192.168.50.0 0.0.0.255 any
+ip access-list extended ACL_IOT_IN
+ permit udp any any eq bootps
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+ deny ip any any
+ip access-list extended ACL_SERVERS_OUT
+ permit tcp host 192.168.30.10 host 192.168.60.10 eq www
+ permit icmp host 192.168.30.10 host 192.168.60.10
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ deny ip any host 192.168.60.10
+ permit ip any any
+ip access-list extended ACL_MGMT_OUT
+ permit ip host 192.168.30.10 192.168.99.0 0.0.0.255
+ deny ip any any
+ip access-list extended ACL_INTERNET_IN
+ permit tcp any 192.168.0.0 0.0.255.255 established
+ permit icmp any 192.168.0.0 0.0.255.255 echo-reply
+ permit icmp any 192.168.0.0 0.0.255.255 unreachable
+ permit icmp any host 198.51.100.1 echo-reply
+ deny ip any any
+!
+banner motd ^CAuthorized access only - SENG423 Group 6 Smart Office^C
+!
+!
+!
+!
+line con 0
+ logging synchronous
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class 10 in
+ login local
+ transport input ssh
+!
+!
+!
+end
+
+
+R-EDGE#
+R-EDGE#

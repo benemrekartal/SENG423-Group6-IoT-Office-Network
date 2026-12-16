@@ -1,0 +1,111 @@
+PC-ADM-01 C:\>ping -n 100 192.168.10.22
+
+Pinging 192.168.10.22 with 32 bytes of data:
+
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=8ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=8ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=25ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=14ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=21ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time=18ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+Reply from 192.168.10.22: bytes=32 time<1ms TTL=128
+
+Ping statistics for 192.168.10.22:
+    Packets: Sent = 100, Received = 100, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 25ms, Average = 1ms
+
+C:\>

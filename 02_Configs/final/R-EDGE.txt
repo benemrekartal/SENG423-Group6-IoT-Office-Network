@@ -1,0 +1,172 @@
+! =====================================================================
+! SENG423 Group 6 - R-EDGE (Cisco ISR 2911) - FINAL SEGMENTED DESIGN
+! Router-on-a-stick, DHCP server, ACL enforcement, Internet edge
+! Generated from tools/spec.js (single source of truth). Paste into the
+! device CLI tab in Cisco Packet Tracer starting at the 'User Exec' prompt.
+! Lines beginning with '!' are comments and are ignored by IOS.
+! Credentials below are PROJECT TEST VALUES for the simulation only.
+! =====================================================================
+enable
+configure terminal
+hostname R-EDGE
+no ip domain-lookup
+ip domain-name office.local
+enable secret G6enable
+service password-encryption
+username netadmin privilege 15 secret G6admin
+banner motd #Authorized access only - SENG423 Group 6 Smart Office#
+!
+! ---- DHCP: exclude .1-.20 in every client VLAN (gateway + static range)
+ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp excluded-address 192.168.20.1 192.168.20.20
+ip dhcp excluded-address 192.168.30.1 192.168.30.20
+ip dhcp excluded-address 192.168.40.1 192.168.40.20
+ip dhcp excluded-address 192.168.50.1 192.168.50.20
+ip dhcp pool POOL_V10_ADMIN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.60.11
+ exit
+ip dhcp pool POOL_V20_FINANCE_HR
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.60.11
+ exit
+ip dhcp pool POOL_V30_ENG_IT
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.60.11
+ exit
+ip dhcp pool POOL_V40_IOT
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 192.168.60.11
+ exit
+ip dhcp pool POOL_V50_GUEST
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.1
+ dns-server 192.168.60.11
+ exit
+!
+! ---- Physical trunk interface to SW-CORE (no IP on the parent)
+interface GigabitEthernet0/0
+ description TRUNK-TO-SW-CORE-G0/1
+ no ip address
+ no shutdown
+ exit
+interface GigabitEthernet0/0.10
+ description GW-VLAN10-ADMIN
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.20
+ description GW-VLAN20-FINANCE-HR
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.30
+ description GW-VLAN30-ENG-IT
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.40
+ description GW-VLAN40-IOT
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.50
+ description GW-VLAN50-GUEST
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.60
+ description GW-VLAN60-SERVERS
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+ exit
+interface GigabitEthernet0/0.99
+ description GW-VLAN99-MGMT
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+ exit
+!
+! ---- Simulated Internet (directly connected public web server)
+interface GigabitEthernet0/1
+ description LINK-TO-SRV-INTERNET
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+ exit
+!
+! ---- Access Control Lists (named extended; implicit 'deny any' after last line)
+! ACL_GUEST_IN: Guests reach the Internet only (plus DHCP, gateway ping and DNS)
+ip access-list extended ACL_GUEST_IN
+ permit udp any any eq 67
+ permit icmp 192.168.50.0 0.0.0.255 host 192.168.50.1 echo
+ permit udp 192.168.50.0 0.0.0.255 host 192.168.60.11 eq 53
+ deny ip 192.168.50.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip 192.168.50.0 0.0.0.255 any
+ exit
+! ACL_IOT_IN: IoT devices may only talk to the IoT server (least privilege; contains a compromised device)
+ip access-list extended ACL_IOT_IN
+ permit udp any any eq 67
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ permit icmp 192.168.40.0 0.0.0.255 host 192.168.30.10 echo-reply
+ deny ip any any
+ exit
+! ACL_SERVERS_OUT: Only IoT devices and the IT admin may reach SRV-IOT; DNS/intranet stay open
+ip access-list extended ACL_SERVERS_OUT
+ permit tcp host 192.168.30.10 host 192.168.60.10 eq 80
+ permit icmp host 192.168.30.10 host 192.168.60.10
+ permit ip 192.168.40.0 0.0.0.255 host 192.168.60.10
+ deny ip any host 192.168.60.10
+ permit ip any any
+ exit
+! ACL_MGMT_OUT: Only the IT admin workstation reaches switch management addresses
+ip access-list extended ACL_MGMT_OUT
+ permit ip host 192.168.30.10 192.168.99.0 0.0.0.255
+ deny ip any any
+ exit
+! ACL_INTERNET_IN: Internet may only send return traffic to the office (no inbound sessions)
+ip access-list extended ACL_INTERNET_IN
+ permit tcp any 192.168.0.0 0.0.255.255 established
+ permit icmp any 192.168.0.0 0.0.255.255 echo-reply
+ permit icmp any 192.168.0.0 0.0.255.255 unreachable
+ permit icmp any host 198.51.100.1 echo-reply
+ deny ip any any
+ exit
+!
+! ---- Apply ACLs (apply ONE at a time during build and re-test after each)
+interface GigabitEthernet0/0.50
+ ip access-group ACL_GUEST_IN in
+ exit
+interface GigabitEthernet0/0.40
+ ip access-group ACL_IOT_IN in
+ exit
+interface GigabitEthernet0/0.60
+ ip access-group ACL_SERVERS_OUT out
+ exit
+interface GigabitEthernet0/0.99
+ ip access-group ACL_MGMT_OUT out
+ exit
+interface GigabitEthernet0/1
+ ip access-group ACL_INTERNET_IN in
+ exit
+!
+! ---- SSH-only management, restricted to PC-IT-ADMIN (192.168.30.10)
+access-list 10 remark VTY-IT-ONLY
+access-list 10 permit host 192.168.30.10
+! If PT asks for the key size interactively, answer 1024
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line console 0
+ login local
+ logging synchronous
+ exit
+! If 'line vty 0 15' is rejected on this model, use 'line vty 0 4'
+line vty 0 15
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+end
+write memory

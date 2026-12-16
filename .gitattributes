@@ -1,0 +1,15 @@
+# Binary files: never merge or change line endings
+*.pkt   binary
+*.pdf   binary
+*.docx  binary
+*.pptx  binary
+*.xlsx  binary
+*.png   binary
+
+# Text
+*.md    text eol=lf
+*.txt   text eol=lf
+*.csv   text eol=lf
+*.js    text eol=lf
+*.sh    text eol=lf
+*.svg   text eol=lf

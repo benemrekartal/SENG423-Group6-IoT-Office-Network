@@ -1,0 +1,111 @@
+PC-ADM-01 C:\>ping -n 100 192.168.20.21
+
+Pinging 192.168.20.21 with 32 bytes of data:
+
+Reply from 192.168.20.21: bytes=32 time=27ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=7ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=8ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=11ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=20ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=17ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=10ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=6ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=3ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=5ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time=4ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+Reply from 192.168.20.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 192.168.20.21:
+    Packets: Sent = 100, Received = 100, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 27ms, Average = 1ms
+
+C:\>
